@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>BiletPoint | Etkinlik Formu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family:'Poppins',sans-serif; background:#F9FAFB; margin:0; color:#111827; }
+        header { background:#4F46E5; color:white; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; }
+        header b { font-size:22px; }
+        header a { color:white; text-decoration:none; margin-left:16px; }
+        .container { padding:30px; max-width:850px; margin:auto; }
+        .card { background:white; padding:30px; border-radius:16px; box-shadow:0 8px 22px rgba(0,0,0,0.08); }
+        label { font-size:14px; color:#374151; font-weight:600; }
+        input, textarea { width:100%; padding:12px; margin-top:6px; margin-bottom:18px; border:1px solid #D1D5DB; border-radius:8px; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+        textarea { min-height:100px; resize:vertical; }
+        .btn { background:#4F46E5; color:white; padding:11px 16px; border-radius:8px; border:none; text-decoration:none; font-weight:600; cursor:pointer; }
+        .btn:hover { background:#4338CA; }
+        .btn-light { background:#E5E7EB; color:#111827; }
+        .error { background:#FEE2E2; color:#B91C1C; padding:12px; border-radius:8px; }
+        .preview { width:220px; height:140px; object-fit:cover; border-radius:12px; margin-bottom:18px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <b>BiletPoint Admin</b>
+    <div>
+        <a href="/admin/events">Etkinlikler</a>
+        <a href="/logout">Çıkış</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+
+        <h1 th:if="${event.id == null}">Yeni Etkinlik Ekle</h1>
+        <h1 th:if="${event.id != null}">Etkinlik Güncelle</h1>
+
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <form th:action="@{/admin/events/save}" th:object="${event}" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>Etkinlik Adı</label>
+            <input type="text" th:field="*{name}" required>
+
+            <label>Açıklama</label>
+            <textarea th:field="*{description}" required></textarea>
+
+            <label>Mekan</label>
+            <input type="text" th:field="*{venue}" required>
+
+            <label>Tarih</label>
+            <input type="date" th:field="*{eventDate}" th:min="${today}" required>
+
+            <label>Kategori</label>
+            <input type="text" th:field="*{category}" required>
+
+            <label>Bilet Fiyatı</label>
+            <input type="number" th:field="*{ticketPrice}" min="1" step="0.01" required>
+
+            <label>Etkinlik Görseli</label>
+            <input type="file" name="imageFile" accept="image/*" th:attr="required=${event.id == null}">
+
+            <div th:if="${event.id != null}">
+                <label>Mevcut Görsel</label><br>
+                <img th:src="@{/events/image/{id}(id=${event.id})}" class="preview">
+            </div>
+
+            <button class="btn" type="submit">Kaydet</button>
+            <a class="btn btn-light" href="/admin/events">Geri Dön</a>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>BiletPoint</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F9FAFB;
+            margin: 0;
+        }
+
+        header {
+            background: #4F46E5;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: gray;
+        }
+
+        .price {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #4F46E5;
+        }
+
+        .btn {
+            display: block;
+            margin-top: 10px;
+            padding: 10px;
+            text-align: center;
+            background: #4F46E5;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .disabled {
+            background: gray;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div><b>BiletPoint</b></div>
+
+    <div>
+        <a href="/user/tickets" style="color:white;">Biletlerim</a>
+        |
+        <a href="/logout" style="color:white;">Çıkış</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <form th:action="@{/user/events}" method="get">
+        <input type="text" name="keyword" placeholder="Etkinlik ara..."
+               style="padding:10px; width:250px;">
+        <button>Ara</button>
+    </form>
+
+    <br>
+
+    <div class="grid">
+
+        <div class="card" th:each="event : ${events}">
+
+            <img th:src="@{/events/image/{id}(id=${event.id})}">
+
+            <div class="card-body">
+
+                <div class="title" th:text="${event.name}"></div>
+
+                <div class="meta" th:text="${event.venue}"></div>
+                <div class="meta" th:text="${event.eventDate}"></div>
+
+                <div class="price"
+                     th:text="${event.ticketPrice} + ' TL'"></div>
+
+                <a class="btn"
+                   th:if="${!event.eventDate.isBefore(T(java.time.LocalDate).now())}"
+                   th:href="@{/user/payment/{id}(id=${event.id})}">
+                    Bilet Al
+                </a>
+
+                <div class="btn disabled"
+                     th:if="${event.eventDate.isBefore(T(java.time.LocalDate).now())}">
+                    Süresi Geçti
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

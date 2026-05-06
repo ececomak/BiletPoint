@@ -52,6 +52,9 @@
             <label>Mekan</label>
             <input type="text" th:field="*{venue}" required>
 
+            <label>Sehir</label>
+            <input type="text" th:field="*{city}" required>
+
             <label>Tarih</label>
             <input type="date" th:field="*{eventDate}" th:min="${today}" required>
 

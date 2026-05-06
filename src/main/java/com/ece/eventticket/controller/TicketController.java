@@ -1,5 +1,6 @@
 package com.ece.eventticket.controller;
 
+import com.ece.eventticket.entity.Ticket;
 import com.ece.eventticket.service.TicketService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -18,6 +19,14 @@ public class TicketController {
         String username = authentication.getName();
         model.addAttribute("tickets", ticketService.getTicketsByUsername(username));
         return "user-tickets";
+    }
+
+    @GetMapping("/user/tickets/{id}")
+    public String ticketDetail(@PathVariable Long id, Authentication authentication, Model model) {
+        String username = authentication.getName();
+        Ticket ticket = ticketService.getTicketByIdForUser(id, username);
+        model.addAttribute("ticket", ticket);
+        return "ticket-detail";
     }
 
     @GetMapping("/user/tickets/cancel/{id}")

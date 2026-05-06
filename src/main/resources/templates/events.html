@@ -91,6 +91,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
+            table-layout: fixed;
             background: white;
             border-radius: 14px;
             overflow: hidden;
@@ -117,6 +118,50 @@
             height: 60px;
             object-fit: cover;
             border-radius: 8px;
+        }
+
+        .col-image { width: 100px; }
+        .col-event { width: 26%; }
+        .col-venue { width: 14%; }
+        .col-city { width: 10%; }
+        .col-date { width: 11%; }
+        .col-category { width: 9%; }
+        .col-price { width: 9%; }
+        .col-sold { width: 7%; }
+        .col-revenue { width: 10%; }
+        .col-actions { width: 170px; min-width: 170px; }
+
+        .event-name {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .event-description {
+            display: block;
+            color: #6B7280;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .action-buttons {
+            display: inline-flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 13px;
+            line-height: 1.1;
         }
 
         .empty {
@@ -163,15 +208,16 @@
     <table th:if="${!#lists.isEmpty(events)}">
         <thead>
         <tr>
-            <th>Görsel</th>
-            <th>Etkinlik</th>
-            <th>Mekan</th>
-            <th>Tarih</th>
-            <th>Kategori</th>
-            <th>Fiyat</th>
-            <th>Satılan</th>
-            <th>Gelir</th>
-            <th>İşlemler</th>
+            <th class="col-image">Görsel</th>
+            <th class="col-event">Etkinlik</th>
+            <th class="col-venue">Mekan</th>
+            <th class="col-city">Şehir</th>
+            <th class="col-date">Tarih</th>
+            <th class="col-category">Kategori</th>
+            <th class="col-price">Fiyat</th>
+            <th class="col-sold">Satılan</th>
+            <th class="col-revenue">Gelir</th>
+            <th class="col-actions">İşlemler</th>
         </tr>
         </thead>
 
@@ -185,25 +231,28 @@
                 <span th:if="${event.image == null}">Görsel yok</span>
             </td>
 
-            <td>
-                <strong th:text="${event.name}"></strong><br>
-                <span th:text="${event.description}" style="color:#6B7280;"></span>
+            <td class="col-event">
+                <span class="event-name" th:text="${event.name}"></span>
+                <span class="event-description" th:text="${event.description}"></span>
             </td>
 
             <td th:text="${event.venue}"></td>
+            <td th:text="${event.city}"></td>
             <td th:text="${event.eventDate}"></td>
             <td th:text="${event.category}"></td>
             <td th:text="${event.ticketPrice} + ' TL'"></td>
             <td th:text="${soldCounts[event.id]}"></td>
             <td th:text="${revenues[event.id]} + ' TL'"></td>
 
-            <td>
-                <a class="btn" th:href="@{/admin/events/edit/{id}(id=${event.id})}">Güncelle</a>
-                <a class="btn btn-danger"
-                   th:href="@{/admin/events/delete/{id}(id=${event.id})}"
-                   onclick="return confirm('Bu etkinliği silmek istediğine emin misin?')">
-                    Sil
-                </a>
+            <td class="col-actions">
+                <div class="action-buttons">
+                    <a class="btn" th:href="@{/admin/events/edit/{id}(id=${event.id})}">Güncelle</a>
+                    <a class="btn btn-danger"
+                       th:href="@{/admin/events/delete/{id}(id=${event.id})}"
+                       onclick="return confirm('Bu etkinliği silmek istediğine emin misin?')">
+                        Sil
+                    </a>
+                </div>
             </td>
         </tr>
         </tbody>

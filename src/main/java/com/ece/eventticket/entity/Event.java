@@ -25,6 +25,8 @@ public class Event {
 
     private String venue;
 
+    private String city;
+
     private LocalDate eventDate;
 
     private String category;

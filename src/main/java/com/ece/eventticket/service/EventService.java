@@ -28,16 +28,17 @@ public class EventService {
     }
 
     public List<Event> searchEvents(String keyword) {
-        if (keyword == null || keyword.trim().isEmpty()) {
-            return eventRepository.findByDeletedFalse();
-        }
+        return searchEvents(keyword, null);
+    }
 
-        return eventRepository
-                .findByDeletedFalseAndNameContainingIgnoreCaseOrDeletedFalseAndVenueContainingIgnoreCaseOrDeletedFalseAndCategoryContainingIgnoreCase(
-                        keyword,
-                        keyword,
-                        keyword
-                );
+    public List<Event> searchEvents(String keyword, String city) {
+        String normalizedKeyword = keyword == null ? null : keyword.trim();
+        String normalizedCity = city == null ? null : city.trim();
+        return eventRepository.searchForUserAndAdmin(normalizedKeyword, normalizedCity);
+    }
+
+    public List<String> getAvailableCities() {
+        return eventRepository.findDistinctCitiesByDeletedFalse();
     }
 
     public Event getEventById(Long id) {

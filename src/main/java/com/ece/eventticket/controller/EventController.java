@@ -19,7 +19,7 @@ public class EventController {
 
     @GetMapping
     public String listEvents(@RequestParam(required = false) String keyword, Model model) {
-        model.addAttribute("events", eventService.searchEvents(keyword));
+        model.addAttribute("events", eventService.searchEvents(keyword, null));
         model.addAttribute("keyword", keyword);
         model.addAttribute("soldCounts", eventService.getSoldTicketCounts());
         model.addAttribute("revenues", eventService.getEventRevenues());

@@ -15,7 +15,7 @@ public class UserController {
 
     @GetMapping("/user/events")
     public String userEvents(@RequestParam(required = false) String keyword, Model model) {
-        model.addAttribute("events", eventService.searchEvents(keyword));
+        model.addAttribute("events", eventService.searchEvents(keyword, null));
         model.addAttribute("keyword", keyword);
         return "user-events";
     }

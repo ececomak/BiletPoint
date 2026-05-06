@@ -25,6 +25,9 @@ public class Ticket {
 
     private BigDecimal totalAmount;
 
+    @Column(unique = true, length = 16)
+    private String pnrCode;
+
     @Enumerated(EnumType.STRING)
     private TicketStatus status;
 

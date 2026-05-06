@@ -15,6 +15,8 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
     List<Ticket> findByEventId(Long eventId);
 
+    boolean existsByPnrCode(String pnrCode);
+
     @Query("SELECT COALESCE(SUM(t.quantity), 0) FROM Ticket t WHERE t.event.id = :eventId AND t.status <> :status")
     Integer countSoldTicketsByEventId(Long eventId, TicketStatus status);
 

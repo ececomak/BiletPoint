@@ -26,6 +26,54 @@
             padding: 30px;
         }
 
+        .search-box {
+            background: white;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            margin-bottom: 22px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 11px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            width: 280px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-btn {
+            background: #4F46E5;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-btn:hover {
+            background: #4338CA;
+        }
+
+        .clear-btn {
+            background: #E5E7EB;
+            color: #111827;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+        }
+
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -102,13 +150,17 @@
 
 <div class="container">
 
-    <form th:action="@{/user/events}" method="get">
-        <input type="text" name="keyword" placeholder="Etkinlik ara..."
-               style="padding:10px; width:250px;">
-        <button>Ara</button>
-    </form>
-
-    <br>
+    <div class="search-box">
+        <form class="search-form" th:action="@{/user/events}" method="get">
+            <input class="search-input"
+                   type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Etkinlik adı, mekan veya kategori ara...">
+            <button class="search-btn" type="submit">Ara</button>
+            <a class="clear-btn" href="/user/events">Temizle</a>
+        </form>
+    </div>
 
     <div class="grid">
 
@@ -121,6 +173,7 @@
                 <div class="title" th:text="${event.name}"></div>
 
                 <div class="meta" th:text="${event.venue}"></div>
+                <div class="meta" th:text="${event.city}"></div>
                 <div class="meta" th:text="${event.eventDate}"></div>
 
                 <div class="price"
